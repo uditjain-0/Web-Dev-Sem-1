@@ -1,0 +1,35 @@
+*{
+    padding: 10px;
+    margin: 10px 40px;
+}
+
+.heading{
+    font-size: 80px;
+    text-align: left;
+    margin-right: 500px;
+}
+
+.volControl{
+    font-size: 80px;
+    text-align: end;
+    margin-right: 5px;
+}
+
+.myBoard{
+    height: 800px;
+    width: 1530px;
+    background-color: black;
+    border-radius: 50px;
+    place-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+}
+
+.allButtons{
+    height: 200px;
+    width: 200px;
+    background-color: white;
+    font-size: 20px;
+    text-align: center;
+}

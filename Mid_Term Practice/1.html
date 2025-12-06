@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Grid Blog Layout</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --gap: 1rem; }
+    body { margin: 0; font-family: Inter, Arial, sans-serif; background: #f7f7f7; }
+    header, footer { background: #111; color: #fff; padding: 1rem; text-align: center; }
+    .grid {
+      display: grid;                              /* Grid container */
+      grid-template-columns: repeat(3, 1fr);      /* 3 columns using fr units */
+      gap: var(--gap);
+      padding: var(--gap);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      position: relative; /* enable z-index context for overlap demo */
+      overflow: hidden;
+    }
+    .hero {
+      grid-column: 1 / -1;                        /* header spanning all columns */
+      background: #0a66c2; color: #fff; padding: 2rem; border-radius: 8px;
+    }
+    .foot {
+      grid-column: 1 / -1;                        /* footer spanning all columns */
+      background: #222; color: #fff; padding: 1rem; border-radius: 8px;
+    }
+    .overlap-wrap { position: relative; }
+    .overlap-wrap img {
+      width: 100%; border-radius: 6px; display: block;
+    }
+    .caption {
+      position: absolute;
+      left: 0.75rem; bottom: 0.75rem;
+      background: rgba(0,0,0,0.65);
+      color: #fff; padding: 0.4rem 0.6rem;
+      border-radius: 4px;
+      z-index: 2; /* ensure caption overlays image */
+    }
+
+    /* Responsive: 940+ = 3 cols, 600–939 = 2 cols, <600 = 1 col */
+    @media (max-width: 939px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 599px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Grid Blog</h1></header>
+
+  <main class="grid">
+    <section class="hero">
+      <h2>Welcome to the Grid Blog</h2>
+      <p>Exploring two-dimensional layouts, named areas, and responsive patterns.</p>
+    </section>
+
+    <article class="card">
+      <h3>Intro to Grid</h3>
+      <p>Use grid-template-columns and rows to define tracks; place items by line, name, or area.</p>
+    </article>
+
+    <article class="card overlap-wrap">
+      <img src="https://via.placeholder.com/800x450" alt="Scenic header image" />
+      <div class="caption">Overlapping caption with z-index</div>   
+      <h3>Overlapping Content</h3>
+      <p>Layer elements and manage stacking with z-index to achieve magazine-style compositions.</p>
+    </article>
+
+    <article class="card">
+      <h3>Flexible Units</h3>
+      <p>Combine fixed px, % percentages, and fr units for fluid, robust layouts.</p>
+    </article>
+
+    <section class="foot">
+      <p>&copy; 2025 Grid Blog</p>
+    </section>
+  </main>
+
+  <footer><small>Built with CSS Grid and media queries</small></footer>
+</body>
+</html>

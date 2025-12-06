@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beginner CSS Grid Layout</title>
+  <style>
+    /* 1) Page basics */
+    body {
+      margin: 0; 
+      font-family: system-ui, Arial, sans-serif;
+      background: #000; 
+      color: #eee;
+    } /* Simple reset and dark page color for contrast [10] */
+
+    /* 2) Grid container */
+    .grid {
+      display: grid;                          /* Turn on grid [4] */
+      gap: 16px;                              /* Space between boxes [2] */
+      grid-template-columns: 
+        repeat(auto-fit, minmax(160px, 1fr)); /* Responsive columns [3][9] */
+      padding: 20px;                          /* Page padding */
+      max-width: 1100px;                      /* Nice readable width */
+      margin: 0 auto;                         /* Center on page */
+    }
+
+    /* 3) Boxes (simple colored cards) */
+    .box {
+      height: 140px;                          /* Equal height to start */
+      border-radius: 12px;                    /* Soft corners */
+      box-shadow: 0 6px 18px rgb(250, 250, 250); /* Depth */
+      border: 3px solid #111;                 /* Dark border to pop */
+    }
+
+    /* 4) A few easy colors */
+    .c1{ background:#FFE066; }
+    .c2{ background:#FF6B6B; }
+    .c3{ background:#4D96FF; }
+    .c4{ background:#6BCB77; }
+    .c5{ background:#B388EB; }
+    .c6{ background:#FFD6A5; }
+    .c7{ background:#95DAC1; }
+    .c8{ background:#F29E4C; }
+    .c9{ background:#A0CED9; }
+    .c10{ background:#F15BB5; }
+
+    /* 5) Optional: make some boxes taller to add variety */
+    .tall  { height: 220px; }                 /* Different heights still fit the grid [4] */
+    .taller{ height: 300px; }
+  </style>
+</head>
+<body>
+  <main class="grid">
+    <!-- Simple colored boxes; mix sizes for variety -->
+    <div class="box c1"></div>
+    <div class="box c2 tall"></div>
+    <div class="box c3"></div>
+    <div class="box c4 taller"></div>
+    <div class="box c5"></div>
+    <div class="box c6 tall"></div>
+    <div class="box c7"></div>
+    <div class="box c8 taller"></div>
+    <div class="box c9"></div>
+    <div class="box c10 tall"></div>
+    <div class="box c3"></div>
+    <div class="box c4 tall"></div>
+    <div class="box c1"></div>
+    <div class="box c6 taller"></div>
+    <div class="box c7"></div>
+  </main>
+</body>
+</html>

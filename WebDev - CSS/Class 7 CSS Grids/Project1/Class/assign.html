@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .grid-container {
+    display: grid;
+    height: 100vh;
+    grid-template-columns: 120px 1fr;
+    grid-template-rows: 70px 1fr 50px;
+    grid-template-areas:
+      "header header"
+      "nav content"
+      "footer footer";
+  }
+
+  .header {
+    grid-area: header;
+    background: #f2f2f2;
+    padding: 16px 0 0 5px;
+  }
+
+  .nav {
+    grid-area: nav;
+    background: #eeeeee;
+    padding: 10px 0 0 5px;
+  }
+
+  .content {
+    grid-area: content;
+    background: #cccccc;
+    padding: 10px 0 0 5px;
+  }
+
+  .footer {
+    grid-area: footer;
+    background: #f2f2f2;
+    padding: 16px 0 0 5px;
+  }
+</style>
+</head>
+<body>
+  <div class="grid-container">
+    <header class="header">Header</header>
+    <nav class="nav">Nav</nav>
+    <main class="content">Main Content</main>
+    <footer class="footer">Footer</footer>
+  </div>
+</body>
+</html>
